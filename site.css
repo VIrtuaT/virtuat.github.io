@@ -423,3 +423,44 @@ footer{padding:1.8rem 0 2.2rem;margin-top:clamp(4rem,7vw,7.5rem);border-top:1px 
     }
 
 }
+
+@media (max-width: 760px) {
+
+    /* Remove hamburger menu and redundant links */
+    .topbar .menu,
+    #main-nav a:not([href="projects.html"]) {
+        display: none;
+    }
+
+    /* Integrate Projects into the header */
+    #main-nav {
+        display: contents;
+        position: static;
+    }
+
+    /* Match the existing CV button */
+    #main-nav a[href="projects.html"] {
+        order: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.55rem;
+        padding: .25rem .82rem;
+        border: 1px solid var(--sub);
+        border-radius: var(--radius);
+        font-size: 1rem;
+    }
+
+    #main-nav a:hover,
+    #main-nav a[aria-current] {
+        color: var(--accent);
+        border-color: currentColor;
+    }
+
+    /* Move theme toggle to the far right */
+    .topbar .theme {
+        order: 2;
+        margin-right: -.45rem;
+    }
+
+}
