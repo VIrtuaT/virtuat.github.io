@@ -394,3 +394,32 @@ footer{padding:1.8rem 0 2.2rem;margin-top:clamp(4rem,7vw,7.5rem);border-top:1px 
 @media(max-width:343px){.cv-page .page-head .btn{padding-inline:.8rem;font-size:.95rem}.buttons .btn{padding-inline:.6rem;font-size:.92rem}.intro .btn .i{display:none}.paper h1{font-size:2.12rem}}
 @media(prefers-reduced-motion:reduce){*,*:after,*:before{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+@media (max-width: 760px) {
+
+    .home-page .hero {
+        grid-template-columns: 1fr 28%;
+        gap: 0 1rem;
+    }
+
+    .home-page .intro {
+        display: contents;
+    }
+
+    .home-page .intro h1 {
+        font-size: clamp(2.75rem, 16vw, 7rem);
+    }
+
+    .home-page .intro > :not(h1) {
+        grid-column: 1 / -1;
+    }
+
+    .home-page .illustration {
+        grid-row: 1;
+        grid-column: 2;
+    }
+
+    .home-page .portrait {
+        width: 100%;
+    }
+
+}
