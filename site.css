@@ -427,7 +427,7 @@ footer{padding:1.8rem 0 2.2rem;margin-top:clamp(4rem,7vw,7.5rem);border-top:1px 
 
     /* Remove hamburger menu and redundant links */
     .topbar .menu,
-    #main-nav a:not([href="projects.html"]) {
+    #main-nav a[href="index.html"] {
         display: none;
     }
 
@@ -438,7 +438,7 @@ footer{padding:1.8rem 0 2.2rem;margin-top:clamp(4rem,7vw,7.5rem);border-top:1px 
     }
 
     /* Match the existing CV button */
-    #main-nav a[href="projects.html"] {
+    #main-nav a:is([href="projects.html"], [href$="#contact"]) {
         order: 1;
         display: inline-flex;
         align-items: center;
@@ -462,4 +462,45 @@ footer{padding:1.8rem 0 2.2rem;margin-top:clamp(4rem,7vw,7.5rem);border-top:1px 
         margin-right: -.45rem;
     }
 
+}
+
+#contact {
+    margin-top: 3rem;
+    padding-top: 2.25rem;
+    border-top: 1px solid var(--line);
+}
+
+#contact .actions {
+    row-gap: 2.25rem;
+}
+
+#contact .email-action,
+#copy-email {
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+    #contact .actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #copy-email {
+        width: 100%;
+        padding-inline: .75rem;
+    }
+}
+
+@media (max-width: 450px) {
+    .knot .topbar .wrap {
+        gap: clamp(.25rem, 5vw - .65rem, .55rem);
+    }
+
+    #main-nav a:is([href="projects.html"], [href$="#contact"]),
+    .topbar .mobile-cv {
+        padding-inline: clamp(.2rem, 6vw - .85rem, .75rem);
+        font-size: clamp(.85rem, 4.65vw, .94rem);
+    }
 }
